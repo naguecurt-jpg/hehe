@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second Question</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            gap: 20px;
+            background: linear-gradient(160deg, #FFE4EC, #FFD1DC);
+            font-family: 'Segoe UI', Verdana, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #Question {
+            font-size: 22px;
+            font-weight: bold;
+            color: #8a3b4a;
+        }
+
+        #buttonRow {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+        }
+
+        button {
+            font-family: inherit;
+            font-weight: bold;
+            border: none;
+            background-color: #e14855;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(225, 72, 85, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s ease, background-color 0.2s ease,
+                        width 0.15s ease, height 0.15s ease, font-size 0.15s ease;
+        }
+
+        button:hover {
+            background-color: #c93c47;
+        }
+
+        button:active {
+            transform: translateY(2px);
+        }
+
+        #love {
+            display: none;
+            font-size: 26px;
+            font-weight: bold;
+            color: #c93c47;
+            text-shadow: 0 2px 6px rgba(225, 72, 85, 0.2);
+        }
+
+        #nextslidebutton {
+            display: none;
+        }
+
+        #please {
+            display: none;
+            color: #a8455a;
+            font-size: 15px;
+            font-style: italic;
+        }
+
+        #image {
+            display: none;
+            width: 400px;
+            max-width: 85vw;
+            height: auto;
+            border: 5px solid white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <p id="Question"> Do You Love Me?</p>
+    <div id="buttonRow">
+        <button id="yesbutton" onclick="yes()">Yes Babyyy!!</button>
+        <button id="nobutton" onclick="no()">No.</button>
+    </div>
+    <img id="image" src="images/giphy.webp">
+    <p id="love">I Loveeee Youuuu Sooo Muchhh Moreee!!</p>
+    <button id="nextslidebutton" onclick="nextSlide()">Next Slide:)</button>
+    <p id="please">Pleaseeee....🥺</p>
+    <script>
+        function nextSlide() {
+            window.location.href = "third.html";
+        }
+        function yes() {
+            document.getElementById("love").style.display = "block";
+            document.getElementById("nextslidebutton").style.display = "block";
+            document.getElementById("image").style.display = "block"
+            document.getElementById("yesbutton").style.display = "none";
+            document.getElementById("nobutton").style.display = "none";
+            document.getElementById("Question").style.display = "none";
+            document.getElementById("please").style.display = "none";
+        }
+        let noClicks = 0;
+        let yesSize = 100;   // starting width in px, pick any number you like
+        let noSize = 100;
+
+        function no() {
+            if (noClicks < 4) {
+            yesSize += 20;
+            noSize -= 15;
+
+            document.getElementById("yesbutton").style.width = yesSize + "px";
+            document.getElementById("yesbutton").style.height = (yesSize / 2) + "px";
+            document.getElementById("yesbutton").style.fontSize = (yesSize / 7) + "px";
+
+            document.getElementById("nobutton").style.width = noSize + "px";
+            document.getElementById("nobutton").style.height = (noSize / 2) + "px";
+            document.getElementById("nobutton").style.fontSize = (noSize / 7) + "px";
+
+            noClicks++;
+        } else if (noClicks === 4) {
+            document.getElementById("nobutton").style.display = "none";
+            document.getElementById("please").style.display = "block";
+
+            noClicks++;
+        }
+    }
+    </script>
+</body>
+</html>

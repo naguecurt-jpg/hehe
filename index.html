@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            gap: 18px;
+            background: linear-gradient(160deg, #FFE4EC, #FFD1DC);
+            font-family: 'Segoe UI', Verdana, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        input {
+            font-family: inherit;
+            font-size: 16px;
+            padding: 14px 18px;
+            border: 2px solid #f6a8bb;
+            border-radius: 30px;
+            outline: none;
+            width: 240px;
+            text-align: center;
+            background: white;
+            color: #8a3b4a;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #e14855;
+            box-shadow: 0 0 0 4px rgba(225, 72, 85, 0.15);
+        }
+
+        input::placeholder {
+            color: #d99aa8;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            background-color: #e14855;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(225, 72, 85, 0.35);
+            transition: transform 0.1s ease, background-color 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #c93c47;
+        }
+
+        button:active {
+            transform: translateY(2px);
+        }
+
+        #Greetbutton {
+            display: none;
+        }
+
+        #nextslidebutton {
+            display: none;
+        }
+
+        #whoru {
+            display: none;
+            color: #a8455a;
+            font-size: 15px;
+            font-style: italic;
+        }
+
+        #Hellobaby {
+            display: none;
+            font-size: 26px;
+            font-weight: bold;
+            color: #c93c47;
+            text-shadow: 0 2px 6px rgba(225, 72, 85, 0.2);
+        }
+
+        #image {
+            display: none;
+            width: 400px;
+            max-width: 85vw;
+            height: auto;
+            border: 5px solid white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <input id="name" type="text" oninput="showbutton()" placeholder="What is Your Name">
+    <button id="Greetbutton" onclick="Hello()">Say Hi! to me</button>
+    <img id="image" src="images/hello.webp">
+    <p id="Hellobaby">Hellooo Babyyy Kooo!!</p>
+    <button id="nextslidebutton" onclick="nextSlide()">Next Slide:)</button>
+    <p id="whoru">I Dont know U>:(</p>
+    <script>
+        function showbutton() {
+            let name = document.getElementById("name").value;
+            let Uppername = name.toUpperCase();
+            if (Uppername === "ASIA") {
+                document.getElementById("Greetbutton").style.display = "block";
+                document.getElementById("whoru").style.display = "none";
+            } else if (Uppername === "") {
+                document.getElementById("whoru").style.display = "none";
+            } else {
+                document.getElementById("whoru").style.display = "block";
+            }
+        }
+        function Hello() {
+            document.getElementById("Hellobaby").style.display = "block";
+            document.getElementById("nextslidebutton").style.display = "block";
+            document.getElementById("image").style.display = "block";
+            document.getElementById("name").style.display = "none";
+            document.getElementById("Greetbutton").style.display = "none";
+        }
+        function nextSlide() {
+            window.location.href = "second.html";
+        }
+    </script>
+</body>
+</html>
